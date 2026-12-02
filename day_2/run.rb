@@ -1,20 +1,12 @@
-require "debug"
-
 program = File.readlines("input.txt").first.strip.split("").unshift("r")
 # program = "roygbvroygbvroygbv".split("").unshift("r")
 
 def calc_distance(program)
   wps = "roygbv"
 
-  distance = 0
-  program.each_cons(2) do |a, b|
-    d = wps.index(b) - wps.index(a)
-    d += 6 if d <= 0
-
-    distance += d
+  program.each_cons(2).inject(0) do |distance, (a, b)|
+    distance += (wps.index(b) - wps.index(a) - 1) % 6 + 1
   end
-
-  distance
 end
 
 puts calc_distance(program)
