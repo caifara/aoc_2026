@@ -12,17 +12,13 @@ class Set
 end
 
 def points_from_map(map)
-  points = Set.new
-
-  map.each_with_index do |row, y|
+  map.each_with_index.with_object(Set.new) do |(row, y), points|
     row.each_with_index do |char, x|
       next if char != "#"
 
       points << Point[x, y]
     end
   end
-
-  points
 end
 
 def test_points(points)
