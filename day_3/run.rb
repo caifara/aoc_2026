@@ -25,50 +25,41 @@ def points_from_map(map)
   points
 end
 
-def part_1(points)
+def test_points(points)
   points = points.dup
-  solutions = []
+  solutions = 0
+
+  try_solution = ->(p1, p2) { solutions += 1 if points.include?(p1) && points.include?(p2) }
 
   while point = points.shift
-    points.select { |p| p.y == point.y }.each do |point2|
-      dx = point2.x - point.x
-
-      point3 = Point[point.x, point.y + dx]
-      point4 = Point[point2.x, point2.y + dx]
-
-      next unless points.include?(point3)
-      next unless points.include?(point4)
-
-      solutions << Set[point, point2, point3, point4]
-    end
+    yield try_solution, point, points
   end
 
   solutions
 end
 
-def part_2(points)
-  points = points.dup
-  solutions = []
+def part_1(points)
+  test_points(points) do |try_solution, point, points|
+    points.select { |p| p.y == point.y }.each do |point2|
+      dx = point2.x - point.x
 
-  while point = points.shift
+      try_solution.call(Point[point.x, point.y + dx], Point[point2.x, point2.y + dx])
+    end
+  end
+end
+
+def part_2(points)
+  test_points(points) do |try_solution, point, points|
     points.each do |point2|
       dx = point2.x - point.x
       dy = point2.y - point.y
 
-      point3 = Point[point.x - dy, point.y + dx]
-      point4 = Point[point2.x - dy, point2.y + dx]
-
-      next unless points.include?(point3)
-      next unless points.include?(point4)
-
-      solutions << Set[point, point2, point3, point4]
+      try_solution.call(Point[point.x - dy, point.y + dx], Point[point2.x - dy, point2.y + dx])
     end
   end
-
-  solutions
 end
 
 points = points_from_map(map)
 
-puts part_1(points).length
-puts part_2(points).length
+puts part_1(points)
+puts part_2(points)
