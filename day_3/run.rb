@@ -27,7 +27,7 @@ end
 
 def part_1(points)
   points = points.dup
-  sets = Set.new
+  solutions = []
 
   while point = points.shift
     points.select { |p| p.y == point.y }.each do |point2|
@@ -39,16 +39,16 @@ def part_1(points)
       next unless points.include?(point3)
       next unless points.include?(point4)
 
-      sets << Set[point, point2, point3, point4]
+      solutions << Set[point, point2, point3, point4]
     end
   end
 
-  sets
+  solutions
 end
 
 def part_2(points)
   points = points.dup
-  sets = Set.new
+  solutions = []
 
   while point = points.shift
     points.each do |point2|
@@ -61,11 +61,11 @@ def part_2(points)
       next unless points.include?(point3)
       next unless points.include?(point4)
 
-      sets << Set[point, point2, point3, point4]
+      solutions << Set[point, point2, point3, point4]
     end
   end
 
-  sets
+  solutions
 end
 
 points = points_from_map(map)
