@@ -3,8 +3,16 @@ map = File.readlines("input.txt").map(&:strip).map(&:chars)
 
 Point = Data.define(:x, :y)
 
+class Set
+  def shift
+    el = first
+    delete(el)
+    el
+  end
+end
+
 def points_from_map(map)
-  points = []
+  points = Set.new
 
   map.each_with_index do |row, y|
     row.each_with_index do |char, x|
@@ -43,7 +51,6 @@ def part_2(points)
   sets = Set.new
 
   while point = points.shift
-    puts points.count
     points.each do |point2|
       dx = point2.x - point.x
       dy = point2.y - point.y
@@ -63,8 +70,5 @@ end
 
 points = points_from_map(map)
 
-sets = part_1(points)
-puts sets.count
-
-sets = part_2(points)
-puts sets.count
+puts part_1(points).length
+puts part_2(points).length
