@@ -1,4 +1,3 @@
-require "debug"
 map = File.readlines("input.txt").map(&:strip).map(&:chars)
 
 Point = Data.define(:x, :y)
