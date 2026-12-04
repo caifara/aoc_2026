@@ -6,7 +6,7 @@ def calc_pattern_length(bc)
   return 1 if uniq_chars.length <= 1
 
   uniq_chars.length.upto(bc.length) do |pattern_length|
-    per_char_constraints = bc.chars.each_slice(pattern_length).to_a.tap { it.last.fill("?", it.last.length...pattern_length) }.transpose.map { it.uniq.tap { it.delete("?") } }
+    per_char_constraints = bc.chars.each_slice(pattern_length).to_a.tap { it.last.fill("?", it.last.length...pattern_length) }.transpose.map { it.uniq - ["?"] }
 
     return pattern_length if per_char_constraints.none? { it.length > 1 }
   end
