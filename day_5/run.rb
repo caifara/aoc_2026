@@ -1,8 +1,3 @@
-require "../helpers"
-
-buttons_str = File.readlines("input.txt").first
-# buttons_str = "[9] [*9] [/2] [1->9] [oct] [bksp]"
-
 def buttonify(str)
   case str
   when "bksp" then ->(mem) { mem.to_s[0..-2].to_i }
@@ -19,27 +14,34 @@ def str_to_buttons(str) = str.scan(/\[(.*?)\]/).flatten.map { buttonify(it) }
 
 def press_buttons(btns) = btns.inject(0) { |mem, b| b.call(mem) }
 
-def press_button_w_safety(btn, start)
-  r = btn.call(start)
-
-  r > 9999 ? start : r
+def part_1(buttons)
+  (buttons + [nil])
+    .repeated_permutation(3)
+    .collect { press_buttons(it.compact) }
+    .uniq
+    .sum
 end
+
+buttons = str_to_buttons(File.readlines("input.txt").first)
+
+puts part_1(buttons)
+
+def press_button_w_safety(btn, start) = btn.call(start).then { it > 9999 ? start : it }
 
 def collect_possible_outcomes(btns, starts)
   btns.flat_map { |btn| starts.map { |start| press_button_w_safety(btn, start) } }.to_set
 end
 
-puts (str_to_buttons(buttons_str) + [nil]).repeated_permutation(3).collect { press_buttons(it.compact) }.uniq.sum
+def part_2(buttons)
+  Set.new.tap do |outcomes|
+    unhandled_outcomes = Set[0]
 
-outcomes = Set[0]
-unhandled_outcomes = Set[0]
-btns = str_to_buttons(buttons_str)
-
-loop do
-  new_outcomes = collect_possible_outcomes(btns, unhandled_outcomes)
-  unhandled_outcomes = new_outcomes - outcomes
-  outcomes.merge(new_outcomes)
-  break if unhandled_outcomes.empty?
+    until unhandled_outcomes.empty?
+      new_outcomes = collect_possible_outcomes(buttons, unhandled_outcomes)
+      unhandled_outcomes = new_outcomes - outcomes
+      outcomes.merge(new_outcomes)
+    end
+  end
 end
 
-puts outcomes.sum
+puts part_2(buttons).sum
